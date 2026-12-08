@@ -24,6 +24,25 @@ So money is never double-spent, duplicated or lost.
 
 ---
 
+## What PayLedger does, in plain words
+
+Think of it as a small Paytm-style wallet:
+
+1. **Sign up**: you get your own wallet with ₹0.
+2. **Add money**: a simulated payment gateway puts up to ₹50,000 into your wallet.
+3. **Send money**: type a friend's email and an amount; it leaves your wallet and lands in theirs.
+4. **See your history**: every payment, newest first, with your balance after each one.
+5. **Check the books**: one click proves that your balance equals the sum of your ledger entries.
+
+The hard part is what users never see. Payment apps fail in four classic ways: two requests at the same moment
+spend the same money twice, a network retry charges twice, a crash leaves half a payment written, and decimal
+maths loses paise. PayLedger is built to show how each of these is prevented, and the tests prove it.
+
+**Learn the design:** [`docs/DESIGN.md`](docs/DESIGN.md) explains every decision in depth, and
+[`docs/QA.md`](docs/QA.md) answers the common questions (correctness, idempotency, security, testing, scaling) in short form.
+
+---
+
 ## The problem, in one experiment
 
 A wallet holds ₹100. Fifty requests to send ₹10 arrive at the same moment. Exactly 10 should succeed.
